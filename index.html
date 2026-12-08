@@ -181,8 +181,10 @@ const CATALOG = [
     comp: "Креветки тигровые, филе судака, сливки, специи." },
   { id: "cherry", name: "Вишня", price: 725,
     comp: "Вишня, сахар." },
-  { id: "chicken_cheese_cheburek", name: "Курица с сыром", price: 750,
-    comp: "Курица, сыр сулугуни, соль, перец, хмели-сунели." }
+ { id: "chicken_cheese_cheburek", name: "Курица с сыром", price: 750,
+    comp: "Курица, сыр сулугуни, соль, перец, хмели-сунели." },
+ { id: "beef_pork_cheburek", name: "Говядина/свинина", price: 790,
+    comp: "Фарш говядины, фарш свинины, соль, перец." }
 ];
 const STEP = 1;             // шаг веса, кг
 const MAX  = 20;              // максимум на одну позицию, кг
@@ -216,9 +218,14 @@ function renderItems() {
   const open = new Set([...document.querySelectorAll("#items details[open]")].map(d => d.dataset.id));
   $("items").innerHTML = "";
 
-  const visibleCatalog = activeMenu === "khinkali"
-    ? CATALOG.filter(c => c.id !== "chicken_cheese_cheburek")
-    : CATALOG.filter(c => c.id === "chicken_cheese_cheburek");
+const cheburekiIds = [
+  "chicken_cheese_cheburek",
+  "beef_pork_cheburek"
+];
+
+const visibleCatalog = activeMenu === "khinkali"
+  ? CATALOG.filter(c => !cheburekiIds.includes(c.id))
+  : CATALOG.filter(c => cheburekiIds.includes(c.id));
 
   visibleCatalog.forEach(c => {
     const q = qty[c.id];
