@@ -42,28 +42,36 @@ input:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:3p
 .msg{color:var(--err);font-size:14px;margin:8px 2px 0}
 
 .items{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
-  .menu-switch{
+ .menu-switch{
   display:flex;
-  gap:10px;
+  gap:12px;
   margin-bottom:14px;
 }
 
 .menu-btn{
   flex:1;
-  border:1.5px solid var(--line);
-  border-radius:12px;
+  min-height:54px;
+  border:2px solid #B98200;
+  border-radius:14px;
   padding:12px 10px;
-  background:var(--surface);
-  color:var(--ink);
+  background:#FFE08A;
+  color:#302000;
   font:inherit;
-  font-weight:600;
+  font-weight:800;
+  font-size:17px;
   cursor:pointer;
+  transition:background .15s, transform .15s;
 }
 
 .menu-btn.active{
-  background:var(--accent);
-  color:var(--accent-ink);
-  border-color:var(--accent);
+  background:#F2BD35;
+  border-color:#956000;
+  color:#241700;
+  box-shadow:0 3px 0 #956000;
+}
+
+.menu-btn:active{
+  transform:scale(.97);
 }
 .item{padding:14px}
 .item + .item{border-top:1px solid var(--line)}
@@ -125,6 +133,20 @@ input:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:3p
 
 <fieldset>
   <legend>Состав заказа</legend>
+
+  <div class="menu-switch">
+    <button type="button" class="menu-btn" data-menu="khinkali">
+      🥟 Хинкали
+    </button>
+
+    <button type="button" class="menu-btn" data-menu="chebureki">
+      🥟 Чебуреки
+    </button>
+  </div>
+
+  <div class="items" id="items" hidden></div>
+  <div class="msg" id="items-msg" role="alert"></div>
+</fieldset>
 
   <div class="menu-switch">
     <button type="button" class="menu-btn active" data-menu="khinkali">🥟 Хинкали</button>
@@ -197,7 +219,7 @@ if (tg) { tg.ready(); tg.expand(); }
 
 const $ = id => document.getElementById(id);
 const qty = Object.fromEntries(CATALOG.map(c => [c.id, 0]));
-  let activeMenu = "khinkali";
+  let activeMenu = null;
 const fmt = n => (Math.round(n * 10) / 10).toString().replace(".", ",");
 const rub = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
 
@@ -223,9 +245,16 @@ const cheburekiIds = [
   "beef_pork_cheburek"
 ];
 
+const cheburekiIds = [
+  "chicken_cheese_cheburek",
+  "beef_pork_cheburek"
+];
+
 const visibleCatalog = activeMenu === "khinkali"
   ? CATALOG.filter(c => !cheburekiIds.includes(c.id))
-  : CATALOG.filter(c => cheburekiIds.includes(c.id));
+  : activeMenu === "chebureki"
+    ? CATALOG.filter(c => cheburekiIds.includes(c.id))
+    : [];
 
   visibleCatalog.forEach(c => {
     const q = qty[c.id];
@@ -270,9 +299,11 @@ $("items").addEventListener("click", e => {
   renderItems();
   if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
 });
-  document.querySelectorAll(".menu-btn").forEach(btn => {
+document.querySelectorAll(".menu-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     activeMenu = btn.dataset.menu;
+
+    $("items").hidden = false;
 
     document.querySelectorAll(".menu-btn").forEach(b => {
       b.classList.toggle("active", b === btn);
