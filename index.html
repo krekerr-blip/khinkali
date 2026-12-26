@@ -132,7 +132,7 @@ input:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:3p
     </fieldset>
 
 <fieldset>
-  <legend>Состав заказа</legend>
+<legend>Выбрать:</legend>
 
   <div class="menu-switch">
     <button type="button" class="menu-btn" data-menu="khinkali">
@@ -148,14 +148,6 @@ input:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:3p
   <div class="msg" id="items-msg" role="alert"></div>
 </fieldset>
 
-  <div class="menu-switch">
-    <button type="button" class="menu-btn active" data-menu="khinkali">🥟 Хинкали</button>
-    <button type="button" class="menu-btn" data-menu="chebureki">🥟 Чебуреки</button>
-  </div>
-
-  <div class="items" id="items"></div>
-  <div class="msg" id="items-msg" role="alert"></div>
-</fieldset>
 
     <fieldset>
       <legend>Доставка</legend>
@@ -239,11 +231,6 @@ function renderItems() {
   // раскрытые «Состав» запоминаем, чтобы они не схлопывались при нажатии +/−
   const open = new Set([...document.querySelectorAll("#items details[open]")].map(d => d.dataset.id));
   $("items").innerHTML = "";
-
-const cheburekiIds = [
-  "chicken_cheese_cheburek",
-  "beef_pork_cheburek"
-];
 
 const cheburekiIds = [
   "chicken_cheese_cheburek",
